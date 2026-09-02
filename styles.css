@@ -1,0 +1,32 @@
+.theme-light {
+  --country-directive-my: #9c2f45;
+  --country-directive-ph: #1859a6;
+}
+
+.theme-dark {
+  --country-directive-my: #ff8fa3;
+  --country-directive-ph: #72b7ff;
+}
+
+.country-directive-my {
+  --country-directive-color: var(--country-directive-my);
+}
+
+.country-directive-ph {
+  --country-directive-color: var(--country-directive-ph);
+}
+
+/* High specificity: Obsidian colors bracketed text as links in Live Preview,
+   with its own rules on elements nested inside the plugin span. */
+.country-directive-my,
+.country-directive-ph,
+.markdown-source-view.mod-cm6 .cm-line .country-directive-my,
+.markdown-source-view.mod-cm6 .cm-line .country-directive-my *,
+.markdown-source-view.mod-cm6 .cm-line .country-directive-ph,
+.markdown-source-view.mod-cm6 .cm-line .country-directive-ph *,
+.markdown-rendered .country-directive-my,
+.markdown-rendered .country-directive-my *,
+.markdown-rendered .country-directive-ph,
+.markdown-rendered .country-directive-ph * {
+  color: var(--country-directive-color);
+}
