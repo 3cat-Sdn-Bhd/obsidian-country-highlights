@@ -1,6 +1,6 @@
 {
   "name": "obsidian-country-highlights",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Render MY and PH country directives in Obsidian.",
   "main": "main.js",
   "type": "module",
