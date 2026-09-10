@@ -18,8 +18,13 @@ export default class CountryDirectivesPlugin extends Plugin {
     this.registerEditorExtension(countryEditorPlugin);
     this.registerMarkdownPostProcessor(async (element, context) => {
       const section = context.getSectionInfo(element);
+      if (!section) {
+        // Live Preview table cells have no section info; the cell text is the whole source.
+        renderInlineDirectives(element, parseDirectives(element.textContent ?? ""));
+        return;
+      }
       const file = this.app.vault.getAbstractFileByPath(context.sourcePath);
-      if (!section || !(file instanceof TFile)) return;
+      if (!(file instanceof TFile)) return;
 
       const source = await this.app.vault.cachedRead(file);
       const directives = parseDirectives(source);
