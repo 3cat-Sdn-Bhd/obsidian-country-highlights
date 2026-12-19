@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "module": "Preserve",
-    "target": "ES2021",
+    "target": "ES2022",
     "strict": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
@@ -11,7 +11,7 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "types": ["node"],
-    "lib": ["ES2021", "DOM"]
+    "lib": ["ES2022", "DOM"]
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }
