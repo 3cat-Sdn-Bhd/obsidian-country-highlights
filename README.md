@@ -4,7 +4,7 @@ An Obsidian plugin that colors Malaysian and Philippine content in your notes.
 
 ## Install
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/turisanapo/obsidian-country-highlights/releases/latest).
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/3cat-Sdn-Bhd/obsidian-country-highlights/releases/latest).
 2. Put them in `<your vault>/.obsidian/plugins/country-highlights/`.
 3. Restart Obsidian.
 4. Enable **Country Highlights** under **Settings → Community plugins**.

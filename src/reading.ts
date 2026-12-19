@@ -1,46 +1,50 @@
-import { inlineDirectiveEnd, type Directive } from "./parser";
+import {
+  parseDirectives,
+  scanInlineDirectives,
+  type Directive,
+} from "./parser";
 
 interface TextPosition {
   node: Text;
   offset: number;
 }
 
-function textPosition(root: Node, offset: number): TextPosition | undefined {
+function textPositions(root: Node) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode() as Text | null;
   let consumed = 0;
-  for (
-    let node = walker.nextNode() as Text | null;
-    node;
-    node = walker.nextNode() as Text | null
-  ) {
-    if (consumed + node.data.length >= offset) {
-      return { node, offset: offset - consumed };
+
+  return (offset: number): TextPosition | undefined => {
+    while (node && consumed + node.length < offset) {
+      consumed += node.length;
+      node = walker.nextNode() as Text | null;
     }
-    consumed += node.data.length;
-  }
-  return undefined;
+    return node ? { node, offset: offset - consumed } : undefined;
+  };
 }
 
 function renderedInlineRanges(root: HTMLElement, directives: Directive[]) {
-  const text = root.textContent ?? "";
   const ranges: Array<{
-    from: number;
-    to: number;
+    start: TextPosition;
+    end: TextPosition;
     country: Directive["country"];
   }> = [];
-  let cursor = 0;
+  if (directives.length === 0) return ranges;
 
-  for (const directive of directives) {
-    let from = text.indexOf(`${directive.country}[`, cursor);
-    let to: number | undefined;
-    while (from >= 0) {
-      to = inlineDirectiveEnd(text, from, directive.country);
-      if (to !== undefined) break;
-      from = text.indexOf(`${directive.country}[`, from + 1);
-    }
-    if (from < 0 || to === undefined) break;
-    ranges.push({ from, to, country: directive.country });
-    cursor = to;
+  const position = textPositions(root);
+  let next = 0;
+  for (const { from, to, country } of scanInlineDirectives(
+    root.textContent ?? "",
+  )) {
+    const directive = directives[ranges.length];
+    if (!directive) break;
+    if (from < next || country !== directive.country) continue;
+
+    const start = position(from);
+    const end = position(to);
+    if (!start || !end) break;
+    ranges.push({ start, end, country });
+    next = to;
   }
 
   return ranges;
@@ -92,9 +96,7 @@ export function renderInlineDirectives(
   for (let index = ranges.length - 1; index >= 0; index -= 1) {
     const rendered = ranges[index];
     if (!rendered) continue;
-    const start = textPosition(root, rendered.from);
-    const end = textPosition(root, rendered.to);
-    if (!start || !end) continue;
+    const { start, end, country } = rendered;
 
     const range = document.createRange();
     range.setStart(start.node, start.offset);
@@ -102,13 +104,13 @@ export function renderInlineDirectives(
     const content = range.extractContents();
     removeEdgeText(content, 3, 1);
     const wrapper = document.createElement("span");
-    wrapper.className = `country-directive-${rendered.country}`;
+    wrapper.className = `country-directive-${country}`;
     wrapper.append(content);
     range.insertNode(wrapper);
   }
 }
 
-export function renderBlockSection(
+function renderBlockSection(
   root: HTMLElement,
   directives: Directive[],
   sectionFrom: number,
@@ -139,4 +141,66 @@ export function renderBlockSection(
       element.remove();
     }
   }
+}
+
+export function indexNote(source: string) {
+  const lineStarts = [0];
+  for (
+    let newline = source.indexOf("\n");
+    newline >= 0;
+    newline = source.indexOf("\n", newline + 1)
+  ) {
+    lineStarts.push(newline + 1);
+  }
+
+  const inline: Directive[] = [];
+  const blocks: Directive[] = [];
+  for (const directive of parseDirectives(source)) {
+    (directive.kind === "inline" ? inline : blocks).push(directive);
+  }
+  return { length: source.length, lineStarts, inline, blocks };
+}
+
+function overlappingDirectives(
+  directives: Directive[],
+  from: number,
+  to: number,
+) {
+  // Within either kind, directives are ordered and never overlap each other.
+  let start = 0;
+  let end = directives.length;
+  while (start < end) {
+    const middle = start + Math.floor((end - start) / 2);
+    const directive = directives[middle];
+    if (directive && directive.close.to <= from) start = middle + 1;
+    else end = middle;
+  }
+
+  const overlapping: Directive[] = [];
+  for (let index = start; index < directives.length; index += 1) {
+    const directive = directives[index];
+    if (!directive || directive.open.from >= to) break;
+    overlapping.push(directive);
+  }
+  return overlapping;
+}
+
+export function renderNoteSection(
+  root: HTMLElement,
+  note: ReturnType<typeof indexNote>,
+  lineStart: number,
+  lineEnd: number,
+) {
+  const from = note.lineStarts[lineStart] ?? note.length;
+  const to = note.lineStarts[lineEnd + 1] ?? note.length;
+  const inline = overlappingDirectives(note.inline, from, to).filter(
+    (directive) => directive.open.from >= from && directive.close.to <= to,
+  );
+  renderInlineDirectives(root, inline);
+  renderBlockSection(
+    root,
+    overlappingDirectives(note.blocks, from, to),
+    from,
+    to,
+  );
 }
