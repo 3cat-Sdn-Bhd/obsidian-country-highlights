@@ -4,11 +4,12 @@
   "description": "Render MY and PH country directives in Obsidian.",
   "main": "main.js",
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
-    "dev": "node esbuild.config.mjs",
-    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
-    "check": "tsc --noEmit --skipLibCheck",
-    "test": "node --experimental-strip-types --test test/parser.test.ts"
+    "dev": "bun esbuild.config.mjs",
+    "build": "bun run check && bun esbuild.config.mjs production",
+    "check": "bun run --bun tsc --noEmit --skipLibCheck",
+    "test": "bun test"
   },
   "keywords": [
     "obsidian"
@@ -17,7 +18,7 @@
   "devDependencies": {
     "@types/node": "^22.15.17",
     "esbuild": "0.25.5",
-    "obsidian": "latest",
+    "obsidian": "1.16.0",
     "typescript": "^5.8.3"
   }
 }

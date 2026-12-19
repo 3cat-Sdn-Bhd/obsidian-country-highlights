@@ -38,7 +38,9 @@ test("parses complete country directives and leaves other source unmatched", () 
   ]);
 
   assert.deepEqual(
-    ranges("Normal, then my[Malaysian], more normal, then ph[Philippine], end."),
+    ranges(
+      "Normal, then my[Malaysian], more normal, then ph[Philippine], end.",
+    ),
     [
       { kind: "inline", country: "my", content: "Malaysian" },
       { kind: "inline", country: "ph", content: "Philippine" },
@@ -46,5 +48,8 @@ test("parses complete country directives and leaves other source unmatched", () 
   );
 
   assert.deepEqual(ranges("my[incomplete\n\n:::ph\nnot closed\n"), []);
-  assert.deepEqual(ranges("Plain **Markdown** with [a link](https://example.com)."), []);
+  assert.deepEqual(
+    ranges("Plain **Markdown** with [a link](https://example.com)."),
+    [],
+  );
 });

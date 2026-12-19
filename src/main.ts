@@ -20,7 +20,10 @@ export default class CountryDirectivesPlugin extends Plugin {
       const section = context.getSectionInfo(element);
       if (!section) {
         // Live Preview table cells have no section info; the cell text is the whole source.
-        renderInlineDirectives(element, parseDirectives(element.textContent ?? ""));
+        renderInlineDirectives(
+          element,
+          parseDirectives(element.textContent ?? ""),
+        );
         return;
       }
       const file = this.app.vault.getAbstractFileByPath(context.sourcePath);

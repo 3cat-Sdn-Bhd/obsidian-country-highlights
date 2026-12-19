@@ -1,5 +1,10 @@
 import { editorLivePreviewField } from "obsidian";
-import { Decoration, EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
+import {
+  Decoration,
+  EditorView,
+  ViewPlugin,
+  type ViewUpdate,
+} from "@codemirror/view";
 import { parseDirectives } from "./parser";
 
 function buildDecorations(view: EditorView) {

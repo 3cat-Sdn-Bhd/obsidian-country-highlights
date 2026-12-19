@@ -42,8 +42,15 @@ Add a CSS snippet to your vault:
 
 ## Development
 
+Use [Bun 1.5.0](https://bun.com/docs/installation) to install dependencies and run the checks.
+
 ```sh
-npm install
-npm run build
-npm test
+bun install --frozen-lockfile
+bun lint --max-warnings=0
+bun fmt --check
+bun test
+bun run build
+bun audit
 ```
+
+Run `bun fmt` to apply formatting and `bun run dev` to rebuild `main.js` on changes.

@@ -8,7 +8,11 @@ interface TextPosition {
 function textPosition(root: Node, offset: number): TextPosition | undefined {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let consumed = 0;
-  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+  for (
+    let node = walker.nextNode() as Text | null;
+    node;
+    node = walker.nextNode() as Text | null
+  ) {
     if (consumed + node.data.length >= offset) {
       return { node, offset: offset - consumed };
     }
@@ -19,7 +23,11 @@ function textPosition(root: Node, offset: number): TextPosition | undefined {
 
 function renderedInlineRanges(root: HTMLElement, directives: Directive[]) {
   const text = root.textContent ?? "";
-  const ranges: Array<{ from: number; to: number; country: Directive["country"] }> = [];
+  const ranges: Array<{
+    from: number;
+    to: number;
+    country: Directive["country"];
+  }> = [];
   let cursor = 0;
 
   for (const directive of directives) {
@@ -38,10 +46,18 @@ function renderedInlineRanges(root: HTMLElement, directives: Directive[]) {
   return ranges;
 }
 
-function removeEdgeText(fragment: DocumentFragment, fromStart: number, fromEnd: number) {
+function removeEdgeText(
+  fragment: DocumentFragment,
+  fromStart: number,
+  fromEnd: number,
+) {
   const walker = document.createTreeWalker(fragment, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
-  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+  for (
+    let node = walker.nextNode() as Text | null;
+    node;
+    node = walker.nextNode() as Text | null
+  ) {
     nodes.push(node);
   }
 
@@ -64,7 +80,10 @@ function removeEdgeText(fragment: DocumentFragment, fromStart: number, fromEnd: 
   }
 }
 
-export function renderInlineDirectives(root: HTMLElement, directives: Directive[]) {
+export function renderInlineDirectives(
+  root: HTMLElement,
+  directives: Directive[],
+) {
   const ranges = renderedInlineRanges(
     root,
     directives.filter((directive) => directive.kind === "inline"),
@@ -107,11 +126,15 @@ export function renderBlockSection(
     (directive) =>
       directive.kind === "block" &&
       ((directive.open.from >= sectionFrom && directive.open.to <= sectionTo) ||
-        (directive.close.from >= sectionFrom && directive.close.to <= sectionTo)),
+        (directive.close.from >= sectionFrom &&
+          directive.close.to <= sectionTo)),
   );
   if (!marker) return;
 
-  for (const element of [root, ...Array.from(root.querySelectorAll<HTMLElement>("p"))]) {
+  for (const element of [
+    root,
+    ...Array.from(root.querySelectorAll<HTMLElement>("p")),
+  ]) {
     if (/^:::(?:my|ph)?$/.test(element.textContent?.trim() ?? "")) {
       element.remove();
     }

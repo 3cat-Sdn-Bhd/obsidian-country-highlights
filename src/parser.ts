@@ -75,14 +75,19 @@ function parseBlocks(source: string): Directive[] {
     const opening = line[0].match(/^:::(my|ph)[ \t]*(?:\r?\n|$)$/);
     if (!opening) continue;
 
-    for (let closeIndex = index + 1; closeIndex < lines.length; closeIndex += 1) {
+    for (
+      let closeIndex = index + 1;
+      closeIndex < lines.length;
+      closeIndex += 1
+    ) {
       const closing = lines[closeIndex];
       if (closing?.index === undefined) continue;
       if (!/^:::[ \t]*(?:\r?\n|$)$/.test(closing[0])) continue;
 
       const openLineEnd = line.index + line[0].replace(/\r?\n$/, "").length;
       const contentFrom = line.index + line[0].length;
-      const closeLineEnd = closing.index + closing[0].replace(/\r?\n$/, "").length;
+      const closeLineEnd =
+        closing.index + closing[0].replace(/\r?\n$/, "").length;
       directives.push({
         kind: "block",
         country: opening[1] as Country,
