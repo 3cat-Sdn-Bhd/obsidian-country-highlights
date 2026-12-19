@@ -4,7 +4,9 @@
   "description": "Render MY and PH country directives in Obsidian.",
   "main": "main.js",
   "type": "module",
-  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": "1.5.x"
+  },
   "scripts": {
     "dev": "bun esbuild.config.mjs",
     "build": "bun run check && bun esbuild.config.mjs production",
@@ -17,8 +19,8 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.15.17",
-    "esbuild": "0.25.5",
-    "obsidian": "1.16.0",
+    "esbuild": "^0.25.5",
+    "obsidian": "^1.16.0",
     "typescript": "^5.8.3"
   }
 }

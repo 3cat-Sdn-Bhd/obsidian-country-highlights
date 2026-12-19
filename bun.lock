@@ -6,8 +6,8 @@
       "name": "obsidian-country-highlights",
       "devDependencies": {
         "@types/node": "^22.15.17",
-        "esbuild": "0.25.5",
-        "obsidian": "1.16.0",
+        "esbuild": "^0.25.5",
+        "obsidian": "^1.16.0",
         "typescript": "^5.8.3",
       },
     },

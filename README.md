@@ -42,7 +42,7 @@ Add a CSS snippet to your vault:
 
 ## Development
 
-Use [Bun 1.5.0](https://bun.com/docs/installation) to install dependencies and run the checks.
+Use [Bun 1.5.x](https://bun.com/docs/installation) to install dependencies and run the checks.
 
 ```sh
 bun install --frozen-lockfile
