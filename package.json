@@ -11,6 +11,8 @@
     "dev": "bun esbuild.config.mjs",
     "build": "bun run check && bun esbuild.config.mjs production",
     "check": "bun check --no-script",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "format": "bun fmt",
     "test": "bun test"
   },
   "keywords": [

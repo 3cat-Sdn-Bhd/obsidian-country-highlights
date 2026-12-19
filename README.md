@@ -46,11 +46,11 @@ Use [Bun 1.5.x](https://bun.com/docs/installation) to install dependencies and r
 
 ```sh
 bun install --frozen-lockfile
-bun lint --max-warnings=0
-bun fmt --check
+bun run lint
+bun run format --check
 bun test
 bun run build
 bun audit
 ```
 
-Run `bun fmt` to apply formatting and `bun run dev` to rebuild `main.js` on changes.
+Run `bun run format` to apply formatting and `bun run dev` to rebuild `main.js` on changes.
