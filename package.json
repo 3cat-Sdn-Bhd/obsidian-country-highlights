@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "bun esbuild.config.mjs",
     "build": "bun run check && bun esbuild.config.mjs production",
-    "check": "bun run --bun tsc --noEmit --skipLibCheck",
+    "check": "bun check --no-script",
     "test": "bun test"
   },
   "keywords": [
@@ -20,7 +20,6 @@
   "devDependencies": {
     "@types/node": "^22.15.17",
     "esbuild": "^0.25.5",
-    "obsidian": "^1.16.0",
-    "typescript": "^5.8.3"
+    "obsidian": "^1.16.0"
   }
 }
