@@ -8,8 +8,9 @@
     "bun": "1.5.x"
   },
   "scripts": {
-    "dev": "bun esbuild.config.mjs",
-    "build": "bun run check && bun esbuild.config.mjs production",
+    "dev": "bun run bundle --watch --sourcemap=inline",
+    "build": "bun run check && bun run bundle --minify",
+    "bundle": "bun build src/main.ts --target=node --format=cjs --outfile=main.js --external=obsidian --external=electron --external=\"@codemirror/*\" --external=\"@lezer/*\"",
     "check": "bun check --no-script",
     "lint": "bun lint --no-script --max-warnings=0",
     "format": "bun fmt",
@@ -21,7 +22,6 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.15.17",
-    "esbuild": "^0.25.5",
     "obsidian": "^1.16.0"
   }
 }

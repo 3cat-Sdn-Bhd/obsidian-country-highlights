@@ -9,6 +9,8 @@ An Obsidian plugin that colors Malaysian and Philippine content in your notes.
 3. Restart Obsidian.
 4. Enable **Country Highlights** under **Settings → Community plugins**.
 
+On iOS, the plugin bundle requires iOS 14 or later.
+
 ## Use
 
 Inline (must close on the same line):
