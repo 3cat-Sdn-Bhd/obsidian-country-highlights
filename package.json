@@ -2,7 +2,7 @@
   "name": "obsidian-country-highlights",
   "version": "1.0.1",
   "description": "Render MY and PH country directives in Obsidian.",
-  "main": "main.js",
+  "main": "dist/main.js",
   "type": "module",
   "engines": {
     "bun": "1.5.x"
@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "bun run bundle --watch --sourcemap=inline",
     "build": "bun run check && bun run bundle --minify",
-    "bundle": "bun build src/main.ts --target=node --format=cjs --outfile=main.js --external=obsidian --external=electron --external=\"@codemirror/*\" --external=\"@lezer/*\"",
+    "bundle": "bun build src/main.ts --target=node --format=cjs --outfile=dist/main.js --external=obsidian --external=electron --external=\"@codemirror/*\" --external=\"@lezer/*\"",
     "check": "bun check --no-script",
     "lint": "bun lint --no-script --max-warnings=0",
     "format": "bun fmt",

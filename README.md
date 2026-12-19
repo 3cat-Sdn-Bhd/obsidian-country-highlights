@@ -55,4 +55,4 @@ bun run build
 bun audit
 ```
 
-Run `bun run format` to apply formatting and `bun run dev` to rebuild `main.js` on changes.
+`bun run build` writes the plugin bundle to `dist/main.js`. Run `bun run dev` to rebuild it on changes and `bun run format` to apply formatting.
