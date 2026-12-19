@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseDirectives } from "../src/parser.ts";
-import { indexNote } from "../src/reading.ts";
+import { indexNote, parseDirectives } from "../src/parser.ts";
 
 const ranges = (source: string) =>
   parseDirectives(source).map((directive) => ({

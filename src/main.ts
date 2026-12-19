@@ -1,11 +1,7 @@
 import { Plugin, TFile, type TAbstractFile } from "obsidian";
 import { countryEditorPlugin } from "./editor";
-import { parseDirectives } from "./parser";
-import {
-  indexNote,
-  renderInlineDirectives,
-  renderNoteSection,
-} from "./reading";
+import { indexNote } from "./parser";
+import { renderInlineDirectives, renderNoteSection } from "./reading";
 
 const maxCachedNotes = 8;
 
@@ -31,10 +27,7 @@ export default class CountryDirectivesPlugin extends Plugin {
       const section = context.getSectionInfo(element);
       if (!section) {
         // Live Preview table cells have no section info; the cell text is the whole source.
-        renderInlineDirectives(
-          element,
-          parseDirectives(element.textContent ?? ""),
-        );
+        renderInlineDirectives(element);
         return;
       }
       const file = vault.getAbstractFileByPath(context.sourcePath);

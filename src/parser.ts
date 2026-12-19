@@ -61,27 +61,22 @@ function parseBlocks(source: string): Directive[] {
   let opening:
     { country: Country; open: SourceRange; contentFrom: number } | undefined;
 
-  for (const { 0: line, index: from } of source.matchAll(/^.*(?:\r?\n|$)/gm)) {
-    if (opening) {
-      if (!/^:::[ \t]*(?:\r?\n|$)$/.test(line)) continue;
+  for (const { 0: marker, 1: country, index: from } of source.matchAll(
+    /^:::(my|ph)?[ \t]*(?:\r?\n|$)/gm,
+  )) {
+    const range = { from, to: from + marker.replace(/\r?\n$/, "").length };
+    if (country === "my" || country === "ph") {
+      opening ??= { country, open: range, contentFrom: from + marker.length };
+    } else if (opening) {
       directives.push({
         kind: "block",
         country: opening.country,
         open: opening.open,
         content: { from: opening.contentFrom, to: from },
-        close: { from, to: from + line.replace(/\r?\n$/, "").length },
+        close: range,
       });
       opening = undefined;
-      continue;
     }
-
-    const country = line.match(/^:::(my|ph)[ \t]*(?:\r?\n|$)$/)?.[1];
-    if (country !== "my" && country !== "ph") continue;
-    opening = {
-      country,
-      open: { from, to: from + line.replace(/\r?\n$/, "").length },
-      contentFrom: from + line.length,
-    };
   }
 
   return directives;
@@ -91,4 +86,22 @@ export function parseDirectives(source: string): Directive[] {
   return [...parseInline(source), ...parseBlocks(source)].sort(
     (left, right) => left.open.from - right.open.from,
   );
+}
+
+export function indexNote(source: string) {
+  const lineStarts = [0];
+  for (
+    let newline = source.indexOf("\n");
+    newline >= 0;
+    newline = source.indexOf("\n", newline + 1)
+  ) {
+    lineStarts.push(newline + 1);
+  }
+
+  return {
+    length: source.length,
+    lineStarts,
+    inline: parseInline(source),
+    blocks: parseBlocks(source),
+  };
 }
