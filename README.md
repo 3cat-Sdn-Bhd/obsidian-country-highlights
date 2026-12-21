@@ -4,10 +4,12 @@ An Obsidian plugin that colors Malaysian and Philippine content in your notes.
 
 ## Install
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/turisanapo/obsidian-country-highlights/releases/latest).
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/3cat-Sdn-Bhd/obsidian-country-highlights/releases/latest).
 2. Put them in `<your vault>/.obsidian/plugins/country-highlights/`.
 3. Restart Obsidian.
 4. Enable **Country Highlights** under **Settings → Community plugins**.
+
+On iOS, the plugin bundle requires iOS 14 or later.
 
 ## Use
 
@@ -42,8 +44,15 @@ Add a CSS snippet to your vault:
 
 ## Development
 
+Use [Bun 1.5.x](https://bun.com/docs/installation) to install dependencies and run the checks.
+
 ```sh
-npm install
-npm run build
-npm test
+bun install --frozen-lockfile
+bun run lint
+bun run format --check
+bun test
+bun run build
+bun audit
 ```
+
+`bun run build` writes the plugin bundle to `dist/main.js`. Run `bun run dev` to rebuild it on changes and `bun run format` to apply formatting.
